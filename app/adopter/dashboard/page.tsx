@@ -1,6 +1,6 @@
-import RecommendedPets from '@/app/components/adopter/RecommendedPets';
-import ApplicationsTable from '@/app/components/adopter/ApplicationsTable';
-import BrowseAllCTA from '@/app/components/adopter/BrowseAllCTA';
+import RecommendedPets from '@/components/adopter/RecommendedPets';
+import ApplicationsTable from '@/components/adopter/ApplicationsTable';
+import BrowseAllCTA from '@/components/adopter/BrowseAllCTA';
 
 export default function AdopterDashboard() {
   const recommendedPets = [

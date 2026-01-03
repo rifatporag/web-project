@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import FlipPetCard from '@/app/components/FlipPetCard';
+import FlipPetCard from '@/components/FlipPetCard';
 
 interface Pet {
   id: number;

@@ -27,13 +27,13 @@ export default function Header() {
               Browse
             </Link>
             <Link
-              href="/adopter/pet-quiz"
+              href="/adopter/find-pet"
               className="text-gray-700 hover:text-[#22c55e] font-medium transition-colors"
             >
               Find a Pet
             </Link>
             <Link
-              href="/shelters"
+              href="/adopter/shelters"
               className="text-gray-700 hover:text-[#22c55e] font-medium transition-colors"
             >
               Shelters

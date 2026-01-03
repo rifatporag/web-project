@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import FlipPetCard from '@/app/components/FlipPetCard';
+import FlipPetCard from '@/components/FlipPetCard';
 import { FaSearch, FaPaw, FaFilter, FaSortAmountDown } from 'react-icons/fa';
 import { MdPets } from 'react-icons/md';
 import { HiSparkles } from 'react-icons/hi';

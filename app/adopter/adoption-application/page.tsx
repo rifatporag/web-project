@@ -50,200 +50,178 @@ export default function AdoptionApplicationPage() {
   const isSection3Complete = formData.petExperience && formData.children;
 
   const sections = [
-    { id: 1, name: 'Personal', icon: FaUser },
+    { id: 1, name: 'Personal details', icon: FaUser },
     { id: 2, name: 'Housing', icon: FaHome },
-    { id: 3, name: 'Pet Info', icon: FaPaw },
+    { id: 3, name: 'Pet experience', icon: FaPaw },
     { id: 4, name: 'Agreement', icon: FaHeart },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-emerald-200/50 shadow-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between mb-6">
-            <Link
-              href="/adopter/pet-details"
-              className="flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50">
+ 
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+   
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Accordion Section 1 */}
+          <div className="bg-white border border-emerald-100 shadow-sm rounded-2xl">
+            <button
+              type="button"
+              onClick={() => setCurrentSection(1)}
+              className="w-full flex items-center justify-between px-5 py-4 text-left rounded-2xl hover:bg-emerald-50"
             >
-              <FaArrowLeft /> Back
-            </Link>
-            <div className="text-center flex-1">
-              <h1 className="text-3xl font-black text-gray-900">Adoption Application</h1>
-              <p className="text-sm text-emerald-600 font-semibold mt-1">Applying for Pet #{petId}</p>
-            </div>
-            <div className="w-12"></div>
-          </div>
-
-          {/* Progress Indicators */}
-          <div className="flex gap-2 sm:gap-4">
-            {sections.map((section) => {
-              const isComplete = 
-                (section.id === 1 && isSection1Complete) ||
-                (section.id === 2 && isSection2Complete) ||
-                (section.id === 3 && isSection3Complete) ||
-                (section.id === 4 && formData.agreeHomeVisit && formData.agreeProperCare);
-              
-              const Icon = section.icon;
-              
-              return (
-                <button
-                  key={section.id}
-                  onClick={() => setCurrentSection(section.id)}
-                  className={`flex-1 py-3 px-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2 ${
-                    currentSection === section.id
-                      ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg'
-                      : isComplete
-                      ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                  }`}
-                >
-                  <Icon className="text-lg" />
-                  <span className="hidden sm:inline">{section.name}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Form */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Section 1: Personal Information */}
-          {currentSection === 1 && (
-            <div className="bg-white rounded-3xl shadow-2xl p-8 sm:p-10 animate-fadeIn">
-              <div className="flex items-center gap-3 mb-8">
-                <FaUser className="text-3xl text-emerald-600" />
-                <h2 className="text-3xl font-black text-gray-900">Personal Information</h2>
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+                  <FaUser />
+                </span>
+                <div>
+                  <p className="font-semibold text-gray-900">Personal information</p>
+                  <p className="text-xs text-gray-500">How we can reach you</p>
+                </div>
               </div>
+              <span className="text-sm text-emerald-700 font-semibold">Step 1</span>
+            </button>
 
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {currentSection === 1 && (
+              <div className="border-t border-emerald-50 px-5 sm:px-6 pb-6 pt-4 space-y-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">First Name *</label>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">First name *</label>
                     <input
                       type="text"
                       name="firstName"
                       value={formData.firstName}
                       onChange={handleChange}
-                      className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                       required
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">Last Name *</label>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Last name *</label>
                     <input
                       type="text"
                       name="lastName"
                       value={formData.lastName}
                       onChange={handleChange}
-                      className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                       required
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">Email *</label>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Email *</label>
                     <input
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                       required
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">Phone *</label>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Phone *</label>
                     <input
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">Street Address *</label>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">Street address *</label>
                   <input
                     type="text"
                     name="address"
                     value={formData.address}
                     onChange={handleChange}
-                    className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                    className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                     required
                   />
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">City</label>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">City</label>
                     <input
                       type="text"
                       name="city"
                       value={formData.city}
                       onChange={handleChange}
-                      className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">State</label>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">State</label>
                     <input
                       type="text"
                       name="state"
                       value={formData.state}
                       onChange={handleChange}
-                      className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">ZIP Code</label>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">ZIP code</label>
                     <input
                       type="text"
                       name="zipCode"
                       value={formData.zipCode}
                       onChange={handleChange}
-                      className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                     />
                   </div>
                 </div>
-              </div>
 
-              <div className="mt-10 flex gap-4">
-                <button
-                  type="button"
-                  onClick={() => setCurrentSection(2)}
-                  disabled={!isSection1Complete}
-                  className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-xl"
-                >
-                  Next: Housing →
-                </button>
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentSection(2)}
+                    disabled={!isSection1Complete}
+                    className="inline-flex justify-center items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-3 font-semibold text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Next: Housing →
+                  </button>
+                  <p className="text-xs text-gray-500">You can always edit later.</p>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
-          {/* Section 2: Housing Information */}
-          {currentSection === 2 && (
-            <div className="bg-white rounded-3xl shadow-2xl p-8 sm:p-10 animate-fadeIn">
-              <div className="flex items-center gap-3 mb-8">
-                <FaHome className="text-3xl text-emerald-600" />
-                <h2 className="text-3xl font-black text-gray-900">Housing Information</h2>
-              </div>
-
-              <div className="space-y-6">
+          {/* Accordion Section 2 */}
+          <div className="bg-white border border-emerald-100 shadow-sm rounded-2xl">
+            <button
+              type="button"
+              onClick={() => setCurrentSection(2)}
+              className="w-full flex items-center justify-between px-5 py-4 text-left rounded-2xl hover:bg-emerald-50"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+                  <FaHome />
+                </span>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-3">Housing Type *</label>
+                  <p className="font-semibold text-gray-900">Housing</p>
+                  <p className="text-xs text-gray-500">Where the pet will live</p>
+                </div>
+              </div>
+              <span className="text-sm text-emerald-700 font-semibold">Step 2</span>
+            </button>
+
+            {currentSection === 2 && (
+              <div className="border-t border-emerald-50 px-5 sm:px-6 pb-6 pt-4 space-y-5">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">Housing type *</label>
                   <select
                     name="housing"
                     value={formData.housing}
                     onChange={handleChange}
-                    className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                    className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                     required
                   >
                     <option value="">Select housing type</option>
@@ -254,28 +232,26 @@ export default function AdoptionApplicationPage() {
                   </select>
                 </div>
 
-                <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 border-2 border-emerald-200">
-                  <label className="flex items-center cursor-pointer">
+                <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3">
+                  <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       name="landlordPermit"
                       checked={formData.landlordPermit}
                       onChange={handleChange}
-                      className="w-5 h-5 text-emerald-600 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                      className="mt-1 h-5 w-5 rounded-md border-gray-300 text-emerald-600 focus:ring-emerald-500"
                     />
-                    <span className="ml-3 text-sm font-bold text-gray-900">
-                      Landlord allows pets (if applicable)
-                    </span>
+                    <span className="text-sm text-gray-800 font-semibold">Landlord/HOA allows pets</span>
                   </label>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-3">Outdoor Space *</label>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">Outdoor space *</label>
                   <select
                     name="outdoorSpace"
                     value={formData.outdoorSpace}
                     onChange={handleChange}
-                    className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                    className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                     required
                   >
                     <option value="">Select option</option>
@@ -284,44 +260,56 @@ export default function AdoptionApplicationPage() {
                     <option value="no-yard">No yard</option>
                   </select>
                 </div>
-              </div>
 
-              <div className="mt-10 flex gap-4">
-                <button
-                  type="button"
-                  onClick={() => setCurrentSection(1)}
-                  className="flex-1 border-2 border-gray-300 hover:border-gray-400 text-gray-900 font-bold py-4 rounded-xl transition-all"
-                >
-                  ← Back
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCurrentSection(3)}
-                  disabled={!isSection2Complete}
-                  className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-xl"
-                >
-                  Next: Pet Info →
-                </button>
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentSection(1)}
+                    className="inline-flex justify-center items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 font-semibold text-gray-700 hover:border-emerald-300"
+                  >
+                    ← Back
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentSection(3)}
+                    disabled={!isSection2Complete}
+                    className="inline-flex justify-center items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-3 font-semibold text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Next: Pet experience →
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
-          {/* Section 3: Pet Experience */}
-          {currentSection === 3 && (
-            <div className="bg-white rounded-3xl shadow-2xl p-8 sm:p-10 animate-fadeIn">
-              <div className="flex items-center gap-3 mb-8">
-                <FaPaw className="text-3xl text-emerald-600" />
-                <h2 className="text-3xl font-black text-gray-900">Pet Experience</h2>
-              </div>
-
-              <div className="space-y-6">
+          {/* Accordion Section 3 */}
+          <div className="bg-white border border-emerald-100 shadow-sm rounded-2xl">
+            <button
+              type="button"
+              onClick={() => setCurrentSection(3)}
+              className="w-full flex items-center justify-between px-5 py-4 text-left rounded-2xl hover:bg-emerald-50"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+                  <FaPaw />
+                </span>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-3">Have you owned pets before? *</label>
+                  <p className="font-semibold text-gray-900">Pet experience</p>
+                  <p className="text-xs text-gray-500">Your household & comfort</p>
+                </div>
+              </div>
+              <span className="text-sm text-emerald-700 font-semibold">Step 3</span>
+            </button>
+
+            {currentSection === 3 && (
+              <div className="border-t border-emerald-50 px-5 sm:px-6 pb-6 pt-4 space-y-5">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">Have you owned pets before? *</label>
                   <select
                     name="petExperience"
                     value={formData.petExperience}
                     onChange={handleChange}
-                    className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                    className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
                     required
                   >
                     <option value="">Select option</option>
@@ -332,142 +320,157 @@ export default function AdoptionApplicationPage() {
                   </select>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-3">Do you have other pets currently?</label>
-                  <input
-                    type="text"
-                    name="otherPets"
-                    value={formData.otherPets}
-                    onChange={handleChange}
-                    placeholder="e.g., 1 dog, 2 cats"
-                    className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
-                  />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Other pets at home</label>
+                    <input
+                      type="text"
+                      name="otherPets"
+                      value={formData.otherPets}
+                      onChange={handleChange}
+                      placeholder="e.g., 1 dog, 2 cats"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Do you have children at home? *</label>
+                    <select
+                      name="children"
+                      value={formData.children}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                      required
+                    >
+                      <option value="">Select option</option>
+                      <option value="no-children">No children</option>
+                      <option value="under-5">Yes, under 5 years old</option>
+                      <option value="5-12">Yes, 5-12 years old</option>
+                      <option value="13+">Yes, 13+ years old</option>
+                    </select>
+                  </div>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-3">References (if any)</label>
-                  <textarea
-                    name="references"
-                    value={formData.references}
-                    onChange={handleChange}
-                    placeholder="Previous veterinarians, pet owners, or shelters you've worked with"
-                    rows={4}
-                    className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all resize-none"
-                  />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Number of household members</label>
+                    <input
+                      type="number"
+                      name="householdMembers"
+                      value={formData.householdMembers}
+                      onChange={handleChange}
+                      min="1"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">References (optional)</label>
+                    <textarea
+                      name="references"
+                      value={formData.references}
+                      onChange={handleChange}
+                      rows={4}
+                      placeholder="Previous vets, shelters, or adopters"
+                      className="w-full rounded-xl border border-gray-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all resize-none"
+                    />
+                  </div>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-3">Do you have children at home? *</label>
-                  <select
-                    name="children"
-                    value={formData.children}
-                    onChange={handleChange}
-                    className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
-                    required
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentSection(2)}
+                    className="inline-flex justify-center items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 font-semibold text-gray-700 hover:border-emerald-300"
                   >
-                    <option value="">Select option</option>
-                    <option value="no-children">No children</option>
-                    <option value="under-5">Yes, under 5 years old</option>
-                    <option value="5-12">Yes, 5-12 years old</option>
-                    <option value="13+">Yes, 13+ years old</option>
-                  </select>
+                    ← Back
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentSection(4)}
+                    disabled={!isSection3Complete}
+                    className="inline-flex justify-center items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-3 font-semibold text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Next: Agreement →
+                  </button>
                 </div>
+              </div>
+            )}
+          </div>
 
+          {/* Accordion Section 4 */}
+          <div className="bg-white border border-emerald-100 shadow-sm rounded-2xl">
+            <button
+              type="button"
+              onClick={() => setCurrentSection(4)}
+              className="w-full flex items-center justify-between px-5 py-4 text-left rounded-2xl hover:bg-emerald-50"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+                  <FaHeart />
+                </span>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-3">Number of household members</label>
-                  <input
-                    type="number"
-                    name="householdMembers"
-                    value={formData.householdMembers}
-                    onChange={handleChange}
-                    min="1"
-                    className="w-full px-5 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all"
-                  />
+                  <p className="font-semibold text-gray-900">Agreement & confirmation</p>
+                  <p className="text-xs text-gray-500">Final commitments</p>
                 </div>
               </div>
+              <span className="text-sm text-emerald-700 font-semibold">Step 4</span>
+            </button>
 
-              <div className="mt-10 flex gap-4">
-                <button
-                  type="button"
-                  onClick={() => setCurrentSection(2)}
-                  className="flex-1 border-2 border-gray-300 hover:border-gray-400 text-gray-900 font-bold py-4 rounded-xl transition-all"
-                >
-                  ← Back
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCurrentSection(4)}
-                  disabled={!isSection3Complete}
-                  className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-xl"
-                >
-                  Next: Agreement →
-                </button>
+            {currentSection === 4 && (
+              <div className="border-t border-emerald-50 px-5 sm:px-6 pb-6 pt-4 space-y-5">
+                <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                  <p className="font-semibold">Quick note</p>
+                  <p className="text-amber-800">We review applications within 2-3 business days and follow up with next steps.</p>
+                </div>
+
+                <div className="space-y-4">
+                  <label className="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 hover:border-emerald-300">
+                    <input
+                      type="checkbox"
+                      name="agreeHomeVisit"
+                      checked={formData.agreeHomeVisit}
+                      onChange={handleChange}
+                      className="mt-1 h-5 w-5 rounded-md border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                      required
+                    />
+                    <span className="text-sm text-gray-800">
+                      <span className="font-semibold">I agree to home visits</span> and follow-up care requirements to ensure the pet's well-being.
+                    </span>
+                  </label>
+
+                  <label className="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 hover:border-emerald-300">
+                    <input
+                      type="checkbox"
+                      name="agreeProperCare"
+                      checked={formData.agreeProperCare}
+                      onChange={handleChange}
+                      className="mt-1 h-5 w-5 rounded-md border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                      required
+                    />
+                    <span className="text-sm text-gray-800">
+                      <span className="font-semibold">I commit to providing proper care</span> including vet care, nutrition, and safety.
+                    </span>
+                  </label>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentSection(3)}
+                    className="inline-flex justify-center items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 font-semibold text-gray-700 hover:border-emerald-300"
+                  >
+                    ← Back
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!formData.agreeHomeVisit || !formData.agreeProperCare}
+                    className="inline-flex justify-center items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-3 font-semibold text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <FaCheckCircle /> Submit application
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
-
-          {/* Section 4: Agreement */}
-          {currentSection === 4 && (
-            <div className="bg-white rounded-3xl shadow-2xl p-8 sm:p-10 animate-fadeIn">
-              <div className="flex items-center gap-3 mb-8">
-                <FaHeart className="text-3xl text-emerald-600" />
-                <h2 className="text-3xl font-black text-gray-900">Agreement & Confirmation</h2>
-              </div>
-
-              <div className="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 border-2 border-yellow-200 mb-8">
-                <p className="text-sm text-gray-700">
-                  <span className="font-bold">Important:</span> By submitting this application, you confirm that all information provided is accurate and truthful. Our team will review your application and contact you within 2-3 business days.
-                </p>
-              </div>
-
-              <div className="space-y-5 mb-8">
-                <label className="flex items-start cursor-pointer p-4 rounded-xl hover:bg-gray-50 transition-colors">
-                  <input
-                    type="checkbox"
-                    name="agreeHomeVisit"
-                    checked={formData.agreeHomeVisit}
-                    onChange={handleChange}
-                    className="w-5 h-5 text-emerald-600 rounded-lg focus:ring-2 focus:ring-emerald-500 mt-1"
-                    required
-                  />
-                  <span className="ml-3 text-sm text-gray-900">
-                    <span className="font-bold">I agree to home visits</span> and follow-up care requirements to ensure the pet's well-being.
-                  </span>
-                </label>
-
-                <label className="flex items-start cursor-pointer p-4 rounded-xl hover:bg-gray-50 transition-colors">
-                  <input
-                    type="checkbox"
-                    name="agreeProperCare"
-                    checked={formData.agreeProperCare}
-                    onChange={handleChange}
-                    className="w-5 h-5 text-emerald-600 rounded-lg focus:ring-2 focus:ring-emerald-500 mt-1"
-                    required
-                  />
-                  <span className="ml-3 text-sm text-gray-900">
-                    <span className="font-bold">I commit to providing proper care and treatment</span> of the adopted pet, including veterinary care, proper nutrition, and a safe environment.
-                  </span>
-                </label>
-              </div>
-
-              <div className="flex gap-4">
-                <button
-                  type="button"
-                  onClick={() => setCurrentSection(3)}
-                  className="flex-1 border-2 border-gray-300 hover:border-gray-400 text-gray-900 font-bold py-4 rounded-xl transition-all"
-                >
-                  ← Back
-                </button>
-                <button
-                  type="submit"
-                  disabled={!formData.agreeHomeVisit || !formData.agreeProperCare}
-                  className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 text-lg"
-                >
-                  <FaCheckCircle /> Submit Application
-                </button>
-              </div>
-            </div>
-          )}
+            )}
+          </div>
         </form>
       </div>
     </div>

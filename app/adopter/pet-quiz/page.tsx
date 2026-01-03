@@ -241,24 +241,7 @@ export default function PetQuizPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
-      {/* Header */}
-      <div className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-emerald-200/50 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <Link
-            href="/adopter/browse-pets"
-            className="flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
-          >
-            <FaArrowLeft /> Back
-          </Link>
-          <h1 className="text-2xl font-black text-gray-900">Pet Personality Quiz</h1>
-          <button
-            onClick={() => setShowSidebar(!showSidebar)}
-            className="text-emerald-600 hover:text-emerald-700 font-semibold text-sm"
-          >
-            {showSidebar ? 'Hide' : 'Show'} Questions
-          </button>
-        </div>
-      </div>
+  
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
